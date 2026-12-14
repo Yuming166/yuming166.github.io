@@ -65,7 +65,7 @@ button { background: none; border: 0; padding: 0; }
 .mast { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--rule); background: var(--bg); }
 .bar, .signature, nav, .contacts, .contacts a, .links, .foot, .end-links, .viewer-bar { display: flex; align-items: center; }
 .bar { min-height: 4.5rem; gap: 2.1rem; }
-.signature { gap: .65rem; font-size: 1.12rem; font-weight: 640; letter-spacing: -.045em; margin-right: auto; color: var(--ink); }
+.signature { font-size: 1.12rem; font-weight: 640; letter-spacing: -.045em; margin-right: auto; color: var(--ink); }
 .signature:hover, nav a:hover { text-decoration: none; }
 nav { gap: clamp(1.2rem, 2.8vw, 2.5rem); align-self: stretch; }
 nav a { display: flex; align-items: center; align-self: stretch; position: relative; color: var(--muted); font-size: 1.045rem; font-weight: 580; }
@@ -76,7 +76,7 @@ nav a[aria-current]::after { content: ''; position: absolute; inset: calc(50% + 
 #theme-switch svg, .zoom-icon svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .sun, [data-theme=dark] .moon { display: none; }
 [data-theme=dark] .sun { display: initial; }
-[data-theme=dark] .surface, [data-theme=dark] .signature img { filter: invert(1) hue-rotate(180deg) saturate(1.2); mix-blend-mode: screen; }
+[data-theme=dark] .surface { filter: invert(1) hue-rotate(180deg) saturate(1.2); mix-blend-mode: screen; }
 .foot { justify-content: space-between; padding-block: 1.55rem 2rem; border-top: 1px solid var(--rule); margin-top: 4rem; font-size: .855rem; color: var(--muted); }
 .foot a { color: inherit; }
 .intro { display: grid; grid-template-columns: 67% 30%; gap: 3%; align-items: center; padding: clamp(2.5rem, 4.25vw, 3.8rem) 0 2rem; }
@@ -108,7 +108,54 @@ nav a[aria-current]::after { content: ''; position: absolute; inset: calc(50% + 
 .school p, .position p { margin-top: .3rem; line-height: 1.55; font-size: .985rem; }
 .dates, .school .dates { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
 .school .dates { margin-top: auto; padding-top: .44rem; }
-.position { padding: 1.65rem 0; }
+.position {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  column-gap: 1.45rem;
+  padding: 1.65rem 0;
+}
+.position-logo {
+  grid-row: 1 / 4;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  align-self: start;
+}
+.position-logo img { display: block; width: 100%; height: auto; }
+/* Display the ICT emblem above the small bilingual text in the source image. */
+#ict .position-logo {
+  width: 88%;
+  margin-top: .72rem;
+  aspect-ratio: 1.23;
+  overflow: hidden;
+  justify-self: center;
+  border-radius: .5rem;
+  background: white;
+}
+#ict .position-logo img {
+  width: 222%;
+  max-width: none;
+  align-self: start;
+  transform: translateY(3%);
+}
+#i-space .position-logo img { width: 92%; background: white; border-radius: .5rem; }
+#teaching .position-logo, #wifi-sensing .position-logo {
+  width: 70%;
+  margin-top: .7rem;
+  justify-self: center;
+  border-radius: 50%;
+  overflow: hidden;
+  background: white;
+}
+/* The supplied school seal has extra white space on the right and bottom. */
+#teaching .position-logo img {
+  width: 110%;
+  max-width: none;
+  align-self: start;
+  justify-self: start;
+  transform: translateX(-.6%);
+}
 .position + .position, .entry + .entry { border-top: 1px solid var(--rule); }
 .position:last-child { padding-bottom: 0; }
 .position header { display: flex; justify-content: space-between; align-items: baseline; gap: .3rem 1.5rem; flex-wrap: wrap; }
@@ -186,7 +233,13 @@ figcaption { margin-top: 1.2rem; }
   .intro { padding: 2.2rem 0 1.7rem; }
   .school { grid-template-columns: 3.5rem 1fr; gap: .9rem; }
   .school h3, .position h3 { font-size: 1.07rem; }
-  .position header { flex-direction: column; }
+  .position { grid-template-columns: 4.6rem 1fr; column-gap: .85rem; padding-block: 1.5rem; }
+  .position-logo { grid-row: 1; align-self: center; }
+  #ict .position-logo { width: 94%; margin: 0; }
+  #teaching .position-logo, #wifi-sensing .position-logo { width: 78%; margin: 0; }
+  .position header { flex-direction: column; justify-content: center; gap: .1rem; }
+  .position p { grid-column: 1 / -1; }
+  .position .affiliation { margin-top: .7rem; }
   .entry { grid-template-columns: 1fr; gap: 1.4rem; padding-block: 2rem; }
   .entry .enlarge { max-width: 480px; margin-inline: auto; padding: .4rem; }
   .availability { padding: 1.05rem 1.2rem; gap: .85rem; }
@@ -199,8 +252,7 @@ figcaption { margin-top: 1.2rem; }
   .bar { flex-wrap: wrap; gap: 0; padding-top: .6rem; }
   .bar nav { order: 3; flex: 0 0 100%; justify-content: space-between; gap: .35rem; height: 3rem; }
   nav a { font-size: clamp(.8rem, 3.65vw, 1rem); letter-spacing: -.026em; }
-  .signature { font-size: 1.045rem; gap: .5rem; }
-  .signature img { width: 30px; height: 30px; }
+  .signature { font-size: 1.045rem; }
 }
 @media(max-width: 625px) {
   .bar { width: 94%; }
@@ -220,6 +272,7 @@ figcaption { margin-top: 1.2rem; }
 @media(max-width: 350px) {
   .bar nav { column-gap: .15rem; }
   nav a { font-size: .75rem; }
+  .position { grid-template-columns: 3.9rem 1fr; column-gap: .6rem; }
   .school { grid-template-columns: 2.8rem 1fr; gap: .65rem; }
 }
 @media print {
