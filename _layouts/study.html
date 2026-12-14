@@ -1,0 +1,24 @@
+---
+layout: portfolio
+---
+<article class="study reading">
+  <a class="more" href="{{ '/research/' | relative_url }}#{{ page.slug }}"><span aria-hidden="true">←</span> All research</a>
+  <header class="paper">
+    <div class="field">{{ page.field }}</div>
+    <h1>{{ page.title }}</h1>
+    <p class="paper-title">{{ page.paper }}</p>
+    <p class="byline">{{ page.authors | replace: 'Yuming Gao', '<strong>Yuming Gao</strong>' }} · 2026</p>
+  </header>
+  <p class="lead">{{ page.question }}</p>
+  {{ content }}
+  <figure>
+    {% include figure.html study=page size='full' %}
+    <figcaption><strong>Figure 2.</strong> {{ page.caption }}</figcaption>
+  </figure>
+  {% assign studies = site.research | sort: 'importance' %}
+  {% assign next_study = studies[page.importance] %}
+  <div class="end-links">
+    <a href="{{ '/research/' | relative_url }}">← All research</a>
+    {% if next_study %}<a href="{{ next_study.url | relative_url }}">{{ next_study.title }} →</a>{% else %}<a href="{{ '/projects/' | relative_url }}">Berkeley EE290 →</a>{% endif %}
+  </div>
+</article>

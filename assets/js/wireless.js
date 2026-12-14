@@ -38,23 +38,16 @@ function plot(values) {
   c.stroke();
 }
 
-async function loadTraces() {
-  const response = await fetch("/assets/data/wireless.json");
-  if (!response.ok) throw new Error("Missing trace data");
-  const traces = await response.json();
-  function render() {
-    const run = traces[deployment.value][speed.value];
-    reading.textContent = run.mean.toFixed(2) + " Mbps mean throughput · " + run.changes + " serving cell changes";
-    chart.setAttribute("aria-label", "Throughput at " + speed.value + " mph over 20 seconds. " + reading.textContent);
-    plot(run.values);
-  }
-  for (const menu of [speed, deployment]) menu.addEventListener("change", render);
-  new ResizeObserver(render).observe(chart);
-  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  render();
+const traces = JSON.parse(document.getElementById("traces").textContent);
+
+function renderTrace() {
+  const run = traces[deployment.value][speed.value];
+  reading.textContent = run.mean.toFixed(2) + " Mbps mean throughput · " + run.changes + " serving cell changes";
+  chart.setAttribute("aria-label", "Throughput at " + speed.value + " mph over 20 seconds. " + reading.textContent);
+  plot(run.values);
 }
 
-loadTraces().catch(() => {
-  chart.hidden = true;
-  reading.textContent = "The graph could not load. The original CSV files are linked below.";
-});
+for (const menu of [speed, deployment]) menu.addEventListener("change", renderTrace);
+new ResizeObserver(renderTrace).observe(chart);
+new MutationObserver(renderTrace).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+renderTrace();

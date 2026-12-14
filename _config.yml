@@ -1,7 +1,8 @@
 title: blank
 first_name: Yuming
 last_name: Gao
-description: Yuming Gao’s research in machine learning, decision making, and wireless networks.
+description: Yuming Gao studies how AI agents use evidence, make decisions under uncertainty, and learn from feedback.
+email: gaoyuming364@gmail.com
 url: https://yuming166.github.io
 baseurl: ""
 lang: en
@@ -44,11 +45,18 @@ navbar_fixed: true
 footer_fixed: false
 enable_darkmode: true
 serve_og_meta: true
-max_width: 960px
+max_width: 1040px
 collections:
-  projects:
+  research:
     output: true
-    permalink: /projects/:name/
+    permalink: /research/:name/
+defaults:
+  - scope:
+      path: ''
+      type: research
+    values:
+      layout: study
+      section: Research
 sass:
   style: compressed
   sourcemap: never
