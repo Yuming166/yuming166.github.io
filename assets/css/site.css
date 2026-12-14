@@ -76,14 +76,23 @@ nav a[aria-current]::after { content: ''; position: absolute; inset: calc(50% + 
 #theme-switch svg, .zoom-icon svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .sun, [data-theme=dark] .moon { display: none; }
 [data-theme=dark] .sun { display: initial; }
-[data-theme=dark] .surface { filter: invert(1) hue-rotate(180deg) saturate(1.2); mix-blend-mode: screen; }
 .foot { justify-content: space-between; padding-block: 1.55rem 2rem; border-top: 1px solid var(--rule); margin-top: 4rem; font-size: .855rem; color: var(--muted); }
 .foot a { color: inherit; }
-.intro { display: grid; grid-template-columns: 67% 30%; gap: 3%; align-items: center; padding: clamp(2.5rem, 4.25vw, 3.8rem) 0 2rem; }
+.intro { display: grid; grid-template-columns: 67% 30%; column-gap: 3%; align-items: center; padding: clamp(2.5rem, 4.25vw, 3.8rem) 0 2rem; }
 .intro h1 { font-size: clamp(3.4rem,5.55vw,4.85rem); line-height: 1.08; margin: 0 0 1.25rem -.035em; }
 .intro h1 span { font: 400 .36em/1.3 'Kaiti SC','STKaiti','KaiTi','Songti SC',serif; letter-spacing: .06em; margin-left: .22em; white-space: nowrap; color: var(--muted); }
 .intro p { font-size: clamp(1rem,1.35vw,1.065rem); line-height: 1.64; }
-.surface { display: block; width: 100%; height: auto; }
+.portrait {
+  display: block;
+  grid-area: 1 / 2 / 3 / 3;
+  justify-self: center;
+  width: min(100%, 308px);
+  height: auto;
+  aspect-ratio: 840 / 815;
+  object-fit: cover;
+  object-position: center 26%;
+  border-radius: 15px;
+}
 .intro p a { font-weight: 480; }
 .contacts { flex-wrap: wrap; margin-top: 1.45rem; gap: .7rem 1.55rem; }
 .contacts a { gap: .43rem; font-size: .95rem; font-weight: 550; }
@@ -222,7 +231,7 @@ figcaption { margin-top: 1.2rem; }
 #throughput { width: 100%; height: 265px; }
 @media(max-width: 910px) {
   .intro { display: block; }
-  .surface { display: none; }
+  .portrait { float: right; width: min(34%, 246px); margin: .3rem 0 1rem 1.6rem; }
   .schools { grid-template-columns: 1fr; gap: 1.7rem; }
   .entry { gap: 3.5%; }
   .bar { gap: 1rem; }
@@ -259,8 +268,9 @@ figcaption { margin-top: 1.2rem; }
   .signature { margin-left: 2.5vw; }
   #theme-switch { margin-right: .25rem; }
   .intro { padding-top: 2.1rem; }
-  .intro h1 { font-size: clamp(2.55rem,11.6vw,3.55rem); }
+  .intro h1 { font-size: clamp(2.55rem,11.6vw,3.55rem); margin-left: 0; text-align: center; }
   .intro h1 span { margin-left: .07em; }
+  .portrait { float: none; width: min(76%, 242px); margin: 0 auto 1.45rem; }
   .contacts { gap: .4rem 1.15rem; }
   .contacts a { font-size: .905rem; }
   .foot { font-size: .78rem; gap: .25rem .6rem; flex-wrap: wrap; }
