@@ -1,0 +1,11 @@
+source "https://rubygems.org"
+
+gem "jekyll", "4.4.1"
+gem "al_folio_core", "1.0.15"
+gem "jekyll-socials"
+gem "jekyll-cache-bust"
+gem "jekyll-sitemap"
+gem "jekyll-scholar", require: "jekyll/scholar"
+gem "observer"
+gem "ostruct"
+gem "webrick"

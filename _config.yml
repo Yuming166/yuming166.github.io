@@ -1,0 +1,54 @@
+title: blank
+first_name: Yuming
+last_name: Gao
+description: Yuming Gao’s research in machine learning, decision making, and wireless networks.
+url: https://yuming166.github.io
+baseurl: ""
+lang: en
+icon: "YG"
+footer_text: >-
+  Built with <a href="https://github.com/alshedivat/al-folio">al-folio</a>.
+theme: al_folio_core
+al_folio:
+  api_version: 1
+  style_engine: tailwind
+  tailwind:
+    version: 4.1.18
+    preflight: false
+    css_entry: assets/tailwind/app.css
+  distill:
+    engine: distillpub-template
+    source: al-org-dev/distill-template#al-folio
+    allow_remote_loader: false
+  compat:
+    bootstrap:
+      enabled: false
+  features:
+    cv:
+      enabled: false
+    distill:
+      enabled: false
+include: ["_pages"]
+exclude: [Gemfile, Gemfile.lock, vendor, LICENSE, README.md]
+plugins:
+  - jekyll-socials
+  - jekyll-cache-bust
+  - jekyll-sitemap
+  - jekyll/scholar
+  - al_folio_core
+third_party_libraries:
+  google_fonts:
+    url:
+      fonts: /assets/css/site.css
+navbar_fixed: true
+footer_fixed: false
+enable_darkmode: true
+serve_og_meta: true
+max_width: 960px
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+sass:
+  style: compressed
+  sourcemap: never

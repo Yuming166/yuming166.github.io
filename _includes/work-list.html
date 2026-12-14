@@ -1,0 +1,19 @@
+{% assign projects = site.projects | sort: 'importance' %}
+<div class="work-list">
+  {% for project in projects %}
+    <article class="work">
+      <a class="art" href="{{ project.url | relative_url }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ project.preview | relative_url }}" width="660" height="342" alt="">
+      </a>
+      <div>
+        <div class="field">{{ project.field }}</div>
+        <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
+        <p>{{ project.description }}</p>
+        <div class="work-links">
+          <a href="{{ project.url | relative_url }}">{{ project.action }}</a>
+          {% if project.code %}<a href="{{ project.code }}">GitHub</a>{% endif %}
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+</div>
