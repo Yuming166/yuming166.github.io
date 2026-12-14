@@ -2,38 +2,39 @@
 layout: portfolio
 title: About
 permalink: /
-nav: true
-nav_order: 0
 ---
-<div class="intro">
-  <div>
-    <h1>Yuming Gao <span lang="zh-Hans">高煜明</span></h1>
-    <p>I’m a senior studying Information and Communication Engineering at <strong>Xi’an Jiaotong University</strong>. I spent 2025 as a visiting student in EECS at <strong>UC Berkeley</strong>.</p>
-    <p>I’m currently a visiting research intern in Prof. Xiang Ao’s group at the <strong>Institute of Computing Technology, Chinese Academy of Sciences</strong>, where I study how AI agents make decisions under uncertainty.</p>
-    {% include contacts.html %}
+<section id="about" class="home-section" aria-labelledby="name">
+  <div class="intro">
+    <div>
+      <h1 id="name">Yuming Gao <span lang="zh-Hans">高煜明</span></h1>
+      <p>I am a senior undergraduate student majoring in Information and Communication Engineering at <a href="https://en.xjtu.edu.cn/">Xi’an Jiaotong University</a>, where I am working on my undergraduate thesis under the supervision of <a href="https://gr.xjtu.edu.cn/haixia.bi/zh_CN/index.htm">Haixia Bi</a>. I have also collaborated with <a href="https://gr.xjtu.edu.cn/pangsm/zh_CN/zhym/980225/list/index.htm">Shanmin Pang</a> at the School of Software Engineering.</p>
+      <p>I am currently a visiting research intern at the <a href="https://www.ict.ac.cn/">Institute of Computing Technology, Chinese Academy of Sciences</a>, advised by <a href="https://aoxaustin.github.io/">Xiang Ao</a>. My research interests lie in <strong>trustworthy AI agents</strong>, <strong>sequential decision-making</strong>, and <strong>multi-agent systems</strong>. I am particularly interested in how autonomous agents reason under uncertainty, make safe decisions, and improve through feedback.</p>
+      <p>From January to December 2025, I was a visiting student at <a href="https://eecs.berkeley.edu/">UC Berkeley EECS</a>. Previously, I also worked as a research intern at <a href="https://www.i-space.com.cn/">i-Space</a>, focusing on numerical optimization and learning-based control for reusable launch vehicles.</p>
+      {% include contacts.html %}
+    </div>
+    <img class="surface" src="{{ '/assets/img/surface.svg' | relative_url }}" alt="" width="520" height="380">
   </div>
-  <img class="surface" src="{{ '/assets/img/surface.svg' | relative_url }}" alt="" width="520" height="380">
-</div>
-
-<aside class="availability" aria-label="Availability">
-  <p>I’m actively seeking <strong>PhD or research-based MS positions for Fall 2027</strong> and <strong>research internships starting in January 2027</strong>. <a href="mailto:{{ site.email }}">Get in touch <span aria-hidden="true">↗</span></a></p>
-</aside>
-
-<section class="bio">
-  <div>
-    <h2>Research interests</h2>
-    <a class="more" href="{{ '/research/' | relative_url }}">View research <span aria-hidden="true">→</span></a>
-  </div>
-  <div>
-    <p>When should new evidence change what an agent does? In Berkeley’s CS 188, I built an agent that tracked hidden ghosts from noisy distance readings. A new reading could change where the agent thought a ghost was without changing its next move. I’ve been thinking about that gap ever since.</p>
-    <p>Today I study whether language models use the <a href="{{ '/research/editqa/' | relative_url }}">right numbers</a> in a financial report and whether the tasks an agent proposes <a href="{{ '/research/proatk/' | relative_url }}">match a user’s intent</a>. I’m also interested in how agents decide <a href="{{ '/research/jointplan/' | relative_url }}">when to ask another question</a> and how <a href="{{ '/research/cag/' | relative_url }}">public feedback</a> changes what teammates can communicate.</p>
-  </div>
+  <aside class="availability" aria-label="Availability">
+    <p>I’m actively seeking <strong>PhD or research-based MS positions for Fall 2027</strong> and <strong>research internships starting in January 2027</strong>. <a href="mailto:{{ site.email }}">Get in touch <span aria-hidden="true">↗</span></a></p>
+  </aside>
 </section>
 
-<section class="bio">
-  <h2>Background</h2>
-  <div>
-    <p>My interest in noisy observations started in signal processing. At Berkeley, I modeled how <a href="{{ '/projects/' | relative_url }}">cellular connections</a> change as a user moves. I later worked with Prof. Haixia Bi at Xi’an Jiaotong University on estimating human poses from Wi-Fi signals. At i-Space, I worked on numerical optimization and learning-based control.</p>
-    <p>In Fall 2026, I taught <a href="{{ '/teaching/' | relative_url }}">machine learning labs</a> for 90 students at Xi’an Jiaotong University. Outside research, I enjoy alpine skiing, baseball, and playing the piano.</p>
-  </div>
+<section id="education" class="home-section" aria-labelledby="education-heading">
+  <h2 id="education-heading">Education</h2>
+  {% include education.html %}
+</section>
+
+<section id="research" class="home-section" aria-labelledby="research-heading">
+  <h2 id="research-heading">Research</h2>
+  {% include research.html %}
+</section>
+
+<section id="experience" class="home-section" aria-labelledby="experience-heading">
+  <h2 id="experience-heading">Experience</h2>
+  {% include experience.html %}
+</section>
+
+<section id="projects" class="home-section" aria-labelledby="projects-heading">
+  <h2 id="projects-heading">Projects</h2>
+  {% include wireless.html %}
 </section>

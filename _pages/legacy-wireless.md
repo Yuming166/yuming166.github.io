@@ -2,6 +2,6 @@
 layout: moved
 title: Berkeley EE290
 permalink: /projects/wireless/
-destination: /projects/
+destination: /#projects
 sitemap: false
 ---

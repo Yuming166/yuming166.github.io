@@ -1,0 +1,17 @@
+{% assign studies = site.research | sort: 'importance' %}
+<div class="studies">
+  {% for study in studies %}
+    <article class="entry" id="{{ study.slug }}">
+      {% include figure.html study=study size='thumbnail' %}
+      <div>
+        <div class="field">{{ study.field }}</div>
+        <h3><a href="{{ study.url | relative_url }}">{{ study.title }}</a></h3>
+        <p>{{ study.description }}</p>
+        <div class="links">
+          <a class="more" aria-label="Read about {{ study.title }}" href="{{ study.url | relative_url }}">Read more <span aria-hidden="true">→</span></a>
+          {% if study.demo %}<a class="more" href="{{ study.url | relative_url }}#demo">{{ study.demo }} <span aria-hidden="true">→</span></a>{% endif %}
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+</div>

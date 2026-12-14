@@ -4,6 +4,14 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="{{ page.destination | absolute_url }}">
+  {% if page.permalink == '/research/' or page.permalink == '/projects/' %}
+  <script>
+    const section = location.hash;
+    if (['#editqa', '#proatk', '#jointplan', '#cag', '#demo'].includes(section)) {
+      location.replace("{{ '/' | relative_url }}" + (section === '#demo' ? '#wireless-demo' : section));
+    }
+  </script>
+  {% endif %}
   <meta http-equiv="refresh" content="0; url={{ page.destination | relative_url }}">
   <title>Yuming Gao</title>
 </head>

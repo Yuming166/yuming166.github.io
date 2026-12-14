@@ -4,7 +4,7 @@ importance: 4
 field: Multi-agent communication
 paper: Controlled Semantic Candidate Generation under Public Feedback
 authors: Yuming Gao, Zhanwen Wei
-description: In a word game, a clue that helps a teammate now can leave fewer options next round. I co-developed a way to generate alternative clues under public feedback. In our primary comparison, CAG won 19 of 256 paired games, up from 3 for the baseline.
+description: A clue that helps a teammate today can leave fewer choices tomorrow. I co-developed a method for generating alternative clues as public feedback accumulates. In our primary comparison, CAG won 19 of 256 paired games, compared with 3 for the baseline.
 question: Can two equally good clues today leave a team with different options tomorrow?
 alt: The CAG framework shows private keywords, matched clue alternatives, selection from an eight-slot budget, and feedback after each round.
 caption: We combined four standard slots with four slots for matched alternatives, kept the selection rule fixed, and updated the public history after each round.

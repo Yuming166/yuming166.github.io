@@ -19,14 +19,14 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="wrap bar">
-      <a href="{{ '/' | relative_url }}" class="signature">
+      <a href="{% unless page.url == '/' %}{{ '/' | relative_url }}{% endunless %}#about" class="signature">
         <img src="{{ '/assets/img/mark.svg' | relative_url }}" alt="" width="34" height="34">
         Yuming Gao
       </a>
       <nav aria-label="Main">
-        {% assign links = site.pages | where: 'nav', true | sort: 'nav_order' %}
-        {% for item in links %}
-          <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif page.section == item.title %} aria-current="location"{% endif %}>{{ item.title }}</a>
+        {% assign sections = 'About,Education,Research,Experience,Projects' | split: ',' %}
+        {% for section in sections %}
+          <a href="{% unless page.url == '/' %}{{ '/' | relative_url }}{% endunless %}#{{ section | downcase }}"{% if page.section == section or page.url == '/' and forloop.first %} aria-current="location"{% endif %}>{{ section }}</a>
         {% endfor %}
       </nav>
       <button id="theme-switch" type="button" aria-label="Toggle dark mode" hidden>
@@ -41,7 +41,7 @@
     <span>© {{ site.time | date: '%Y' }} Yuming Gao</span>
     <a href="mailto:{{ site.email }}">{{ site.email }}</a>
   </footer>
-  {% if page.section == 'Research' or page.title == 'Research' %}
+  {% if page.section == 'Research' or page.url == '/' %}
     <dialog id="figure-view" aria-labelledby="figure-name">
       <div class="viewer-bar">
         <span id="figure-name"></span>

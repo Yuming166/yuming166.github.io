@@ -4,7 +4,7 @@ importance: 1
 field: Numerical reasoning
 paper: Diagnosing Numerical LLM Errors through Controlled Evidence Interventions and Arithmetic Alignment
 authors: Yuming Gao, Zhanwen Wei
-description: A model can use the wrong year in a calculation and still respond in the right direction when a number changes. Zhanwen Wei and I built EditQA, a benchmark of 1,699 examples. Our method, PECR, checks which calculations fit the answers across three versions of each report.
+description: A financial answer can move in the right direction even when a model uses the wrong year. Zhanwen Wei and I built EditQA with 1,699 triplets of original and edited evidence. I proposed PECR to check which calculations fit all three answers. It improved error ranking across two models and two datasets.
 question: Can we flag an unreliable answer to a financial question before we know the correct answer?
 demo: Try an evidence edit
 alt: The EditQA benchmark links FinQA reports to three evidence conditions, model-specific response sets, and evaluation folds grouped by report.

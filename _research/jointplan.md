@@ -4,7 +4,7 @@ importance: 3
 field: Conversational recommendation
 paper: "From Opening to Stopping: Joint Planning for Efficient Conversational Recommendation"
 authors: Yuming Gao, Zihang Yin, Yuanhao Ding, Junhong Lian, Xiang Ao
-description: The most informative first question can make a conversation longer. I led the development of a planner that chooses what to ask first, how to follow up, and when to recommend an item. It reached higher success rates with fewer questions than our reference policy on two catalogs.
+description: I led the development of JointPlan, a dynamic program that chooses an opening question, plans follow-ups, and decides when to recommend an item. In controlled dialogues on Myntra, it raised recommendation success from 52.08% to 59.38% while reducing the average number of questions from 4.69 to 4.46.
 question: Which opening question gets a shopper to a good recommendation with the least effort?
 demo: Try a dialogue
 alt: A railway illustration traces alternative shopping questions, stopping choices, and recommendations through a branching decision tree.

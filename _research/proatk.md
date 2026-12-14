@@ -4,7 +4,7 @@ importance: 2
 field: AI agent safety
 paper: "When Context Shapes the Task: Red-Teaming Proactive Agents at Task Formulation"
 authors: Yuanhao Ding, Yang Liu, Yuming Gao, Qing He, Xiang Ao
-description: A proactive assistant decides what help to offer before a user asks. I evaluated three agents across four task categories to study how often a useful proposal could include an action the user never intended.
+description: A proactive assistant can offer useful help while proposing an action the user never intended. I evaluated three agents across four task categories, comparing the goals they inferred with the tasks users wanted them to perform.
 question: When an assistant offers to help, how do we know it has inferred the right goal?
 alt: Overview of the ProAtk study, including the agent’s observations, its proposed task, and the user approval decision.
 caption: The study distinguishes the context an agent observes, the task it proposes, and the description a user reviews.

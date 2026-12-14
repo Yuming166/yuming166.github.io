@@ -2,7 +2,7 @@
 layout: portfolio
 ---
 <article class="study reading">
-  <a class="more" href="{{ '/research/' | relative_url }}#{{ page.slug }}"><span aria-hidden="true">←</span> All research</a>
+  <a class="more" href="{{ '/' | relative_url }}#{{ page.slug }}"><span aria-hidden="true">←</span> All research</a>
   <header class="paper">
     <div class="field">{{ page.field }}</div>
     <h1>{{ page.title }}</h1>
@@ -18,7 +18,7 @@ layout: portfolio
   {% assign studies = site.research | sort: 'importance' %}
   {% assign next_study = studies[page.importance] %}
   <div class="end-links">
-    <a href="{{ '/research/' | relative_url }}">← All research</a>
-    {% if next_study %}<a href="{{ next_study.url | relative_url }}">{{ next_study.title }} →</a>{% else %}<a href="{{ '/projects/' | relative_url }}">Berkeley EE290 →</a>{% endif %}
+    <a href="{{ '/' | relative_url }}#research">← All research</a>
+    {% if next_study %}<a href="{{ next_study.url | relative_url }}">{{ next_study.title }} →</a>{% else %}<a href="{{ '/' | relative_url }}#projects">Berkeley EE290 →</a>{% endif %}
   </div>
 </article>

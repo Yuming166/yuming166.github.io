@@ -30,3 +30,39 @@ if (viewer?.showModal) {
     if (event.target === viewer) viewer.close();
   });
 }
+
+// Native anchors handle navigation and browser history. Only track the visible section here.
+const sections = [...document.querySelectorAll("main > .home-section")];
+if (sections.length) {
+  const header = document.querySelector(".mast");
+  const navigation = [...header.querySelectorAll("nav a")];
+  let current;
+  let pending = false;
+
+  function highlight() {
+    pending = false;
+    const boundary = header.getBoundingClientRect().bottom + 36;
+    const atBottom = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+    let active = sections[0];
+    for (const section of sections) {
+      if (atBottom || section.getBoundingClientRect().top <= boundary) active = section;
+    }
+    if (current === active) return;
+    current = active;
+    for (const link of navigation) {
+      if (link.hash === "#" + active.id) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+
+  function scheduleHighlight() {
+    if (!pending) window.requestAnimationFrame(highlight);
+    pending = true;
+  }
+
+  window.addEventListener("scroll", scheduleHighlight, {passive: true});
+  window.addEventListener("pageshow", scheduleHighlight);
+  window.addEventListener("resize", scheduleHighlight);
+  new ResizeObserver(scheduleHighlight).observe(document.querySelector("main"));
+  highlight();
+}
