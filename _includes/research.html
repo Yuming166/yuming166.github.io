@@ -9,6 +9,7 @@
         <p>{{ study.description }}</p>
         <div class="links">
           <a class="more" aria-label="Read about {{ study.title }}" href="{{ study.url | relative_url }}">Read more <span aria-hidden="true">→</span></a>
+          {% include paper-link.html study=study %}
           {% if study.demo %}<a class="more" href="{{ study.url | relative_url }}#demo">{{ study.demo }} <span aria-hidden="true">→</span></a>{% endif %}
         </div>
       </div>

@@ -11,6 +11,24 @@ themeSwitch.addEventListener("click", () => {
   try { localStorage.setItem("theme", root.dataset.theme); } catch {}
 });
 
+// Keep all figures accessible when the selector cannot run.
+for (const plots of document.querySelectorAll(".plots")) {
+  const picker = plots.querySelector(".plot-picker");
+  const buttons = picker.querySelectorAll("button");
+  function selectPlot(selected) {
+    for (const button of buttons) {
+      const active = button === selected;
+      button.setAttribute("aria-pressed", String(active));
+      document.getElementById(button.getAttribute("aria-controls")).hidden = !active;
+    }
+  }
+  for (const button of buttons) {
+    button.addEventListener("click", () => selectPlot(button));
+  }
+  selectPlot(buttons[0]);
+  picker.hidden = false;
+}
+
 // The links still open the originals when the browser cannot display a dialog.
 const viewer = document.getElementById("figure-view");
 if (viewer?.showModal) {

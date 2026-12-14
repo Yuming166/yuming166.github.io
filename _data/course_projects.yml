@@ -1,0 +1,87 @@
+- id: neural-communication
+  code: EE229A
+  term: Fall 2025
+  short: Neural communication
+  title: Information theory and neural communication
+  collaborators: Yu-Tung Yeh and Arin Manohar
+  overview: >-
+    How much does activity in one brain region tell us about another?
+    We analyzed neural recordings from mice performing an International Brain Laboratory task.
+    We used mutual information to measure shared activity at different time lags. With
+    transfer entropy, we tested whether signals from one region improved predictions
+    based on the other region’s own history.
+  table_label: Lags at the marked peaks in mutual information
+  columns: [Region pair, Peak lag]
+  rows:
+    - [Entorhinal cortex (ECT5) and thalamus (LD), 2 ms]
+    - [Hippocampus (CA2 and CA3), 4 ms]
+    - [Thalamus (LD) and hippocampus (CA2), 11 ms]
+    - [Entorhinal layers (ECT5 and ECT2/3), 18 ms]
+  plots:
+    - label: Time lags
+      file: lagged-mi.png
+      width: 989
+      height: 590
+      alt: Mutual information across four region pairs, with peaks marked at 2, 4, 11 and 18 milliseconds.
+      caption: >-
+        From 100 to 50 ms before movement, the deep entorhinal cortex and the laterodorsal
+        thalamus shared the most information at a 2 ms lag.
+    - label: Direction
+      file: transfer-entropy.png
+      width: 1390
+      height: 1000
+      alt: Transfer entropy in both directions and mutual information for four brain region pairs.
+      caption: >-
+        At a 2 ms lag, ECT5 activity helped predict LD activity more than the reverse.
+        This difference alone cannot establish causation.
+    - label: Validation
+      file: synthetic-check.jpg
+      width: 1500
+      height: 1200
+      alt: Transfer entropy heatmap with strong values for X0 to Y0, X0 to Y2 and X1 to Y1.
+      caption: >-
+        We first tested the method on synthetic spike trains with a known two-bin delay.
+        The three largest values recovered the three connections we had simulated.
+
+- id: antenna-simulation
+  code: EE117
+  term: Spring 2025
+  short: Antenna simulation
+  title: Beamforming with a 28 GHz antenna array
+  collaborators: Junho Park
+  overview: >-
+    How can a fixed antenna array steer a beam? We simulated a 64-element array in MATLAB,
+    adjusting the relative phases of the elements to direct the beam. We examined the gain
+    along two angular cuts to locate the main lobe and compare it with the sidelobes.
+  table_label: MATLAB beamforming simulation parameters
+  columns: [Simulation parameter, Setting]
+  rows:
+    - [Frequency, 28 GHz]
+    - [Uniform planar array, 8 × 8 elements]
+    - [Target azimuth, 30°]
+    - [Target elevation, 20°]
+  plots:
+    - label: Gain surface
+      file: array-gain.jpg
+      width: 1120
+      height: 840
+      alt: Simulated gain across azimuth and elevation for an eight-by-eight planar antenna array.
+      caption: >-
+        The yellow peak marks the main beam. Smaller peaks show where the array also radiates
+        energy away from the intended direction.
+    - label: Azimuth
+      file: azimuth.jpg
+      width: 1120
+      height: 840
+      alt: Gain versus azimuth at a fixed elevation of 20 degrees, peaking near 30 degrees.
+      caption: >-
+        At 20° elevation, the strongest response occurs near the target azimuth of 30°.
+        The nearest sidelobes peak about 13 dB below it.
+    - label: Elevation
+      file: elevation.jpg
+      width: 1120
+      height: 840
+      alt: Gain versus elevation at a fixed azimuth of 30 degrees with peaks near 20 and 160 degrees.
+      caption: >-
+        At 30° azimuth, the simulated pattern has two peaks of nearly equal gain, one near 20°
+        and a second near 160°.

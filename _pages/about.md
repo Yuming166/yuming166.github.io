@@ -36,5 +36,14 @@ permalink: /
 
 <section id="projects" class="home-section" aria-labelledby="projects-heading">
   <h2 id="projects-heading">Projects</h2>
+  <ul class="project-index" aria-label="Jump to a course project">
+    <li><a href="#wireless">Wireless networks</a></li>
+    {% for project in site.data.course_projects %}
+      <li><a href="#{{ project.id }}">{{ project.short }}</a></li>
+    {% endfor %}
+  </ul>
   {% include wireless.html %}
+  {% for project in site.data.course_projects %}
+    {% include course-project.html project=project %}
+  {% endfor %}
 </section>

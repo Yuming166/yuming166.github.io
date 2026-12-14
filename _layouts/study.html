@@ -8,6 +8,7 @@ layout: portfolio
     <h1>{{ page.title }}</h1>
     <p class="paper-title">{{ page.paper }}</p>
     <p class="byline">{{ page.authors | replace: 'Yuming Gao', '<strong>Yuming Gao</strong>' }} · 2026</p>
+    <div class="links">{% include paper-link.html study=page %}</div>
   </header>
   <p class="lead">{{ page.question }}</p>
   {{ content }}

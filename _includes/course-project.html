@@ -1,0 +1,34 @@
+{% assign course = include.project %}
+<article class="course lab" id="{{ course.id }}" aria-labelledby="{{ course.id }}-title">
+  <div class="lab-text">
+    <div class="field">UC Berkeley · {{ course.code }} · {{ course.term }}</div>
+    <h3 id="{{ course.id }}-title">{{ course.title }}</h3>
+    <p class="collaborators">With {{ course.collaborators }}</p>
+    <p>{{ course.overview }}</p>
+  </div>
+  <div class="plots">
+    <div class="plot-picker" role="group" aria-label="{{ course.code }} figures" hidden>
+      {% for plot in course.plots %}
+        <button type="button" aria-pressed="{{ forloop.first }}" aria-controls="{{ course.id }}-{{ forloop.index }}">{{ plot.label }}</button>
+      {% endfor %}
+    </div>
+    {% for plot in course.plots %}
+      {% assign path = '/assets/img/projects/' | append: plot.file | relative_url %}
+      <figure id="{{ course.id }}-{{ forloop.index }}">
+        <a class="enlarge" href="{{ path }}" data-name="{{ course.code }} · {{ plot.label }}" aria-label="Enlarge {{ course.code }} {{ plot.label | downcase }} figure">
+          <img src="{{ path }}" width="{{ plot.width }}" height="{{ plot.height }}" alt="{{ plot.alt }}" loading="lazy" decoding="async">
+          {% include zoom-icon.html %}
+        </a>
+        <figcaption>{{ plot.caption }}</figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+  <table class="lab-table" aria-label="{{ course.table_label }}">
+    <thead><tr><th scope="col">{{ course.columns[0] }}</th><th scope="col">{{ course.columns[1] }}</th></tr></thead>
+    <tbody>
+      {% for row in course.rows %}
+        <tr><th scope="row">{{ row[0] }}</th><td>{{ row[1] }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</article>
