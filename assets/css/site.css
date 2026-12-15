@@ -240,6 +240,16 @@ figcaption { margin-top: 1.2rem; }
   font-variant-numeric: tabular-nums;
 }
 .lab-table :is(th, td) { text-align: left; padding: .48rem 0; font-weight: 430; }
+.lab-table :is(th, td):not(:first-child):not(:last-child) { text-align: right; }
+.lab-table caption {
+  caption-side: bottom;
+  text-align: left;
+  font-size: .84rem;
+  line-height: 1.5;
+  padding-top: .65rem;
+  color: var(--muted);
+}
+.lab-table caption a, .plot-view { white-space: nowrap; }
 .lab-table :is(th, td):last-child { text-align: right; white-space: nowrap; padding-left: .75rem; }
 .lab-table thead th { color: var(--muted); font-size: .84rem; font-weight: 590; }
 .lab-table tbody tr { border-top: 1px solid var(--rule); }
@@ -258,6 +268,8 @@ figcaption { margin-top: 1.2rem; }
 .plots .enlarge { aspect-ratio: 4 / 3; grid-template-rows: minmax(0, 1fr); }
 .plots img { min-height: 0; height: 100%; }
 .plots figcaption { min-height: 3.1em; }
+.plot-credit { display: block; margin-top: .4rem; }
+.plot-view { display: inline-block; margin: .4rem .8rem 0 0; }
 .plot-picker[hidden] ~ figure + figure { margin-top: 1.5rem; }
 .course h3 { font-size: clamp(2rem,3.1vw,2.55rem); }
 .example { margin: 2rem 0; padding: 1.65rem 2rem; background: var(--paper); border-radius: .65rem; }

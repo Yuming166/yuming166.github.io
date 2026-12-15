@@ -19,15 +19,32 @@
           <img src="{{ path }}" width="{{ plot.width }}" height="{{ plot.height }}" alt="{{ plot.alt }}" loading="lazy" decoding="async">
           {% include zoom-icon.html %}
         </a>
-        <figcaption>{{ plot.caption }}</figcaption>
+        <figcaption>
+          {{ plot.caption }}
+          {% if plot.credit %}
+            <a class="plot-credit" href="{{ plot.source }}">{{ plot.credit }} ↗</a>
+          {% endif %}
+          {% for view in plot.views %}
+            <a class="plot-view" href="{{ '/assets/img/projects/' | append: view.file | relative_url }}"
+               data-name="{{ course.code }} · {{ view.label }}" data-alt="{{ view.alt }}">{{ view.label }} ↗</a>
+          {% endfor %}
+        </figcaption>
       </figure>
     {% endfor %}
   </div>
   <table class="lab-table" aria-label="{{ course.table_label }}">
-    <thead><tr><th scope="col">{{ course.columns[0] }}</th><th scope="col">{{ course.columns[1] }}</th></tr></thead>
+    {% if course.table_note %}
+      <caption>{{ course.table_note }} <a href="{{ course.table_url }}">{{ course.table_source }} ↗</a></caption>
+    {% endif %}
+    <thead>
+      <tr>{% for column in course.columns %}<th scope="col">{{ column }}</th>{% endfor %}</tr>
+    </thead>
     <tbody>
       {% for row in course.rows %}
-        <tr><th scope="row">{{ row[0] }}</th><td>{{ row[1] }}</td></tr>
+        <tr>
+          <th scope="row">{{ row[0] }}</th>
+          {% for value in row offset:1 %}<td>{{ value }}</td>{% endfor %}
+        </tr>
       {% endfor %}
     </tbody>
   </table>

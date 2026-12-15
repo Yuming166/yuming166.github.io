@@ -33,13 +33,13 @@ for (const plots of document.querySelectorAll(".plots")) {
 const viewer = document.getElementById("figure-view");
 if (viewer?.showModal) {
   const image = viewer.querySelector("img");
-  for (const link of document.querySelectorAll(".enlarge")) {
+  for (const link of document.querySelectorAll(".enlarge, .plot-view")) {
     link.addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       document.getElementById("figure-name").textContent = link.dataset.name;
       document.getElementById("original").href = image.src = link.href;
-      image.alt = link.querySelector("img").alt;
+      image.alt = link.dataset.alt || link.querySelector("img").alt;
       viewer.showModal();
     });
   }

@@ -46,42 +46,60 @@
 - id: antenna-simulation
   code: EE117
   term: Spring 2025
-  short: Antenna simulation
-  title: Beamforming with a 28 GHz antenna array
+  short: 6G antennas
+  title: Advanced antennas for 6G communications
   collaborators: Junho Park
   overview: >-
-    How can a fixed antenna array steer a beam? We simulated a 64-element array in MATLAB,
-    adjusting the relative phases of the elements to direct the beam. We examined the gain
-    along two angular cuts to locate the main lobe and compare it with the sidelobes.
-  table_label: MATLAB beamforming simulation parameters
-  columns: [Simulation parameter, Setting]
+    What limits the range of a terahertz wireless link? I modeled free-space path loss
+    and atmospheric absorption by water vapor. We then studied how plasmonic gold
+    gratings can help a photoconductive antenna convert a short pulse of light
+    into a stronger terahertz signal.
+  table_label: Illustrative free-space path loss relative to 28 GHz
+  columns: [Frequency, Wavelength, Added loss]
   rows:
-    - [Frequency, 28 GHz]
-    - [Uniform planar array, 8 × 8 elements]
-    - [Target azimuth, 30°]
-    - [Target elevation, 20°]
+    - [28 GHz, 10.7 mm, Reference]
+    - [100 GHz, 3.0 mm, +11.1 dB]
+    - [300 GHz, 1.0 mm, +20.6 dB]
+    - [1 THz, 0.3 mm, +31.1 dB]
+  table_note: >-
+    Illustrative calculation at fixed distance and antenna gains.
+    Added loss is relative to 28 GHz and excludes atmospheric absorption.
+  table_source: ITU-R P.525
+  table_url: https://www.itu.int/rec/R-REC-P.525/en
   plots:
-    - label: Gain surface
+    - label: THz emitter
+      file: thz-emitter.png
+      width: 946
+      height: 740
+      alt: Conventional photoconductive emitter above and a plasmonic emitter with gold contact gratings below.
+      caption: >-
+        The gold grating in the lower design concentrates light near the electrodes.
+        More charge carriers can reach the contacts during the brief current pulse.
+      credit: Berry et al. (2013), Fig. 1
+      source: https://doi.org/10.1038/ncomms2638
+    - label: Absorption
+      file: optical-absorption.png
+      width: 1154
+      height: 710
+      alt: Simulated optical absorption and electric fields for gold gratings, nickel gratings and a conventional contact.
+      caption: >-
+        The top row shows where the semiconductor absorbs light. The gold grating
+        concentrates absorption closer to the contacts than the nickel grating.
+        The bottom row shows the electric field.
+      credit: Adapted from Berry et al. (2013), Fig. 2a–b
+      source: https://doi.org/10.1038/ncomms2638
+    - label: 28 GHz
       file: array-gain.jpg
       width: 1120
       height: 840
       alt: Simulated gain across azimuth and elevation for an eight-by-eight planar antenna array.
       caption: >-
-        The yellow peak marks the main beam. Smaller peaks show where the array also radiates
-        energy away from the intended direction.
-    - label: Azimuth
-      file: azimuth.jpg
-      width: 1120
-      height: 840
-      alt: Gain versus azimuth at a fixed elevation of 20 degrees, peaking near 30 degrees.
-      caption: >-
-        At 20° elevation, the strongest response occurs near the target azimuth of 30°.
-        The nearest sidelobes peak about 13 dB below it.
-    - label: Elevation
-      file: elevation.jpg
-      width: 1120
-      height: 840
-      alt: Gain versus elevation at a fixed azimuth of 30 degrees with peaks near 20 and 160 degrees.
-      caption: >-
-        At 30° azimuth, the simulated pattern has two peaks of nearly equal gain, one near 20°
-        and a second near 160°.
+        For the 5G part of our project, we simulated an 8 × 8 planar array in MATLAB at 28 GHz.
+        We steered the beam to 30° azimuth and 20° elevation.
+      views:
+        - label: Azimuth cut
+          file: azimuth.jpg
+          alt: Gain at 20° elevation peaks near 30° azimuth.
+        - label: Elevation cut
+          file: elevation.jpg
+          alt: Gain at 30° azimuth peaks near 20° and 160° elevation.
